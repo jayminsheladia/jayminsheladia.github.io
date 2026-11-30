@@ -70,6 +70,9 @@
     if (html !== undefined) e.innerHTML = html;
     return e;
   };
+  // data.js marks key phrases with **double asterisks**; render them as highlights.
+  const rich = (text) => text.replace(/\*\*(.+?)\*\*/g, '<strong class="hl">$1</strong>');
+  const plain = (text) => text.replace(/\*\*/g, "");
   const reveal = (node) => {
     node.classList.add("reveal");
     return node;
@@ -113,7 +116,7 @@
   // ---------- Hero ----------
   document.getElementById("heroName").textContent = d.profile.name;
   document.getElementById("heroTitle").textContent = d.profile.title;
-  document.getElementById("heroTagline").textContent = d.profile.tagline;
+  document.getElementById("heroTagline").innerHTML = rich(d.profile.tagline);
   document.title = `${d.profile.name} — ${d.profile.title}`;
 
   const profileImg = document.getElementById("profileImg");
@@ -231,7 +234,7 @@
     item.appendChild(el("p", "timeline-role", job.role));
     item.appendChild(el("p", "timeline-loc", job.location));
     const ul = el("ul");
-    job.bullets.forEach((b) => ul.appendChild(el("li", null, b)));
+    job.bullets.forEach((b) => ul.appendChild(el("li", null, rich(b))));
     item.appendChild(ul);
     experienceList.appendChild(item);
   });
@@ -247,7 +250,7 @@
     item.appendChild(head);
     item.appendChild(el("p", "timeline-role", r.role));
     const ul = el("ul");
-    r.bullets.forEach((b) => ul.appendChild(el("li", null, b)));
+    r.bullets.forEach((b) => ul.appendChild(el("li", null, rich(b))));
     item.appendChild(ul);
     researchList.appendChild(item);
   });
@@ -298,7 +301,7 @@
     head.appendChild(el("h3", null, l.role));
     head.appendChild(el("span", "timeline-meta", l.date));
     item.appendChild(head);
-    item.appendChild(el("p", "detail", l.detail));
+    item.appendChild(el("p", "detail", rich(l.detail)));
     leadershipList.appendChild(item);
   });
 
@@ -314,7 +317,7 @@
 
   function matchesSearch(p, term) {
     if (!term) return true;
-    const haystack = [p.title, p.description, ...p.stack, ...p.tags].join(" ").toLowerCase();
+    const haystack = [p.title, plain(p.description), p.award || "", ...p.stack, ...p.tags].join(" ").toLowerCase();
     return haystack.includes(term);
   }
 
@@ -337,6 +340,13 @@
       head.appendChild(el("h3", null, p.title));
       card.appendChild(head);
       card.appendChild(el("p", "project-date", p.date));
+      if (p.award) {
+        const award = el("p", "project-award");
+        award.innerHTML =
+          '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M19 4h-2V3H7v1H5a2 2 0 00-2 2v1a4 4 0 003.6 4A5 5 0 0011 14.9V18H8v2h8v-2h-3v-3.1A5 5 0 0017.4 11 4 4 0 0021 7V6a2 2 0 00-2-2zM5 7V6h2v3a2 2 0 01-2-2zm14 0a2 2 0 01-2 2V6h2z"/></svg>';
+        award.appendChild(document.createTextNode(p.award));
+        card.appendChild(award);
+      }
 
       const tagRow = el("div", "project-tags");
       p.tags.forEach((t) => {
@@ -346,7 +356,7 @@
       });
       card.appendChild(tagRow);
 
-      card.appendChild(el("p", "desc", p.description));
+      card.appendChild(el("p", "desc", rich(p.description)));
 
       const stackRow = el("div", "project-stack");
       p.stack.forEach((s) => stackRow.appendChild(el("span", "chip", s)));
