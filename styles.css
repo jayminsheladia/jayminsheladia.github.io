@@ -818,7 +818,7 @@ main { position: relative; z-index: 1; }
 
 .project-search-wrap {
   position: relative;
-  max-width: 654px;
+  max-width: 100%;
   margin-bottom: 18px;
 }
 .project-search-wrap .search-icon {

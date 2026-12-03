@@ -187,7 +187,7 @@ const PORTFOLIO = {
       date: "November 2026",
       tags: ["Featured", "Full-Stack", "AI/ML"],
       description:
-        "AI campus companion built by a team of four at the AI@USC Hackathon 2026: a Next.js website and Expo mobile app that bring lost & found, deals, events, maintenance complaints, and a RAG chatbot into one place. I owned the **platform and Smart Complaints**: the Supabase backend (Postgres + pgvector, row-level security, @usc.edu-only sign-in), deployment, and the FastAPI complaint pipeline. A one-line report like \"it's so hot in GFS 213\" is sorted into department, category, urgency, building, and room by a **three-layer classifier**: safety keywords that always surface DPS contacts, an LLM returning structured JSON, and keyword rules as a fallback when the LLM is down. **Embedding-based dedupe** groups repeat reports into one ticket, with thresholds tuned on measured MiniLM similarities after the spec's flat 0.8 cosine cutoff missed most real duplicates. Also built the **admin dashboard**: per-ticket routing explanations, a **routing-accuracy score** driven by admin corrections, trends, and CSV export.",
+        "AI campus companion for USC (Next.js web + Expo mobile) built by a team of four at the AI@USC Hackathon 2026. I owned the **platform and Smart Complaints**: the Supabase backend (Postgres + pgvector, @usc.edu-only sign-in), deployment, and a FastAPI pipeline where a **three-layer classifier** (safety keywords → LLM → rules fallback) routes one-line reports to the right USC office, **embedding-based dedupe** merges repeat reports, and an admin dashboard tracks a **routing-accuracy score**.",
       stack: ["Python", "FastAPI", "Supabase", "PostgreSQL", "pgvector", "Next.js", "React Native", "Expo", "TypeScript"],
       github: "https://github.com/jayminsheladia/TrojanHub",
     },
@@ -197,7 +197,7 @@ const PORTFOLIO = {
       award: "Fetch.ai Runner-up · LA Hacks AI 2026",
       tags: ["Featured", "AI/ML"],
       description:
-        "Multi-agent group catering marketplace for Los Angeles built at LA Hacks AI 2026, where it won **Fetch.ai runner-up honors**: a user describes their event in ASI:One, and six agents find real LA caterers, collect quotes, negotiate within each business's rules, take a test-mode Stripe deposit, book, and rescue leftover food afterwards. Delivered **3 of the 6 agents** — built Discovery and co-developed Booker and Follow-up. Discovery runs Google Places and Agentverse registry searches **in parallel with asyncio**, adds radius filters and per-area TTL caching, and falls back to whichever source still answers when the other fails or times out; Booker handles payment verification and **idempotent bookings**, and Follow-up handles food-rescue matching. Also added Sentry tracing and Photon booking notifications.",
+        "Multi-agent catering marketplace for LA built at LA Hacks AI 2026, winning **Fetch.ai runner-up honors**: six agents find real caterers, negotiate quotes, take a test-mode Stripe deposit, book, and rescue leftover food. Delivered **3 of the 6 agents**: Discovery runs Google Places and Agentverse searches **in parallel with asyncio**, with TTL caching and failover when a source is down; co-built **idempotent bookings** and food-rescue matching, plus Sentry tracing and Photon notifications.",
       stack: ["Python", "uAgents", "asyncio", "Agentverse", "ASI:One", "Google Places API", "Stripe", "Sentry", "Photon"],
       github: "https://github.com/jayminsheladia/Haggle",
     },
@@ -206,7 +206,7 @@ const PORTFOLIO = {
       date: "August 2026",
       tags: ["Featured", "Full-Stack", "AI/ML"],
       description:
-        "End-to-end control-plane layer for multi-agent LLM systems, sitting between an orchestrator and the underlying model calls to solve problems agent frameworks leave open: **curated context hand-off** between agents via similarity+recency retrieval over embedded step outputs, **human-approval gates** on risky tool calls through a Redis-backed queue, full CLI/web **trace-replay debugging**, and inline **loop/cost-anomaly detection**. A real 5-step agent pipeline (researcher → drafter → reviewer → notifier → executor) exercises all four mechanisms together in a live demo, backed by Postgres/pgvector, Redis, and **17 passing tests**.",
+        "Control-plane layer for multi-agent LLM systems, sitting between the orchestrator and the model calls: **curated context hand-off** between agents via similarity+recency retrieval, **human-approval gates** on risky tool calls through a Redis-backed queue, CLI/web **trace-replay debugging**, and inline **loop/cost-anomaly detection**. A live 5-step agent pipeline exercises all four, backed by Postgres/pgvector, Redis, and **17 passing tests**.",
       stack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Redis", "Claude API", "SQLAlchemy", "Alembic"],
       github: "https://github.com/jayminsheladia/agent-reliability-infrastructure",
     },
@@ -215,7 +215,7 @@ const PORTFOLIO = {
       date: "July 2026 – August 2026",
       tags: ["Featured", "Full-Stack", "AI/ML"],
       description:
-        "Policy-aware routing layer for LLM requests that goes beyond prompt-complexity routing (RouteLLM, LiteLLM) by adding **identity, per-project authorization, budget enforcement, and a full audit trail** — plus a Quality/Cost/Balanced routing dial, automatic tier failover on real Groq API errors, and per-user conversation memory. Grew the hand-labeled oracle set from 30 to 90 prompts, which surfaced three generalizable classifier gaps and a self-grading bias in the original LLM-judge benchmark (the frontier model was grading its own answers). Fixed both: **97.8% classifier accuracy (88/90) at 36.4% lower cost**, and a redesigned judge — a primary judge that never grades its own output, with the frontier model's self-judgment kept only as an agreement check — showing **72.2% quality retention at 39.5% cost savings** with 66.1% inter-judge agreement. Also fixed a **budget race** (8 concurrent requests overshot a $1.00 cap by 8x) with **reserve/settle transactions**, windowed budgets to the calendar month, capped conversation history, and added a startup check that catches Groq model retirements before they crash a benchmark mid-run.",
+        "Policy-aware routing layer for LLM requests that adds **identity, per-project authorization, budget enforcement, and an audit trail** on top of complexity-based routing, with a Quality/Cost/Balanced dial and automatic tier failover on Groq errors. On 90 hand-labeled prompts: **97.8% classifier accuracy (88/90) at 36.4% lower cost**; a redesigned neutral judge shows **72.2% quality retention at 39.5% savings**. Fixed a **budget race** (8 concurrent requests overshot a $1.00 cap by 8x) with **reserve/settle transactions**.",
       stack: ["Python", "FastAPI", "SQLite", "Groq API", "Claude API", "Pydantic"],
       github: "https://github.com/jayminsheladia/Model_Router",
     },
@@ -242,7 +242,7 @@ const PORTFOLIO = {
       date: "June 2026 – September 2026",
       tags: ["Featured", "Full-Stack", "AI/ML"],
       description:
-        "Full-stack AI job search platform aggregating **1,000+ real postings from 27+ company boards** via Greenhouse, Lever, and Ashby. Added a RAG pipeline (\"Ask TechHire\") with structure-aware chunking, local bge-small embeddings, and **hybrid dense/lexical retrieval** on pgvector HNSW, raising **top-10 hit rate from 68% to 92%** (0.919 Hit@10) on a 74-question frozen eval set and answering **15/15 grounded questions with valid citations** while correctly **abstaining on 10/10 unanswerable ones**. Rebuilt the AI flows on LangGraph — a **3-model summary ensemble** with fan-in and failure routing, plus grounded Q&A with a citation-check retry — and re-measured performance on a 50k-row dataset: Redis caching gives **13.8x faster cache hits (19.1 → 1.38 ms)** and 4 workers sustain **4,109 req/s**.",
+        "Full-stack AI job search over **1,000+ real postings from 27+ company boards** (Greenhouse, Lever, Ashby). A RAG pipeline with **hybrid dense/lexical retrieval** on pgvector raised **top-10 hit rate from 68% to 92%**, answering 15/15 grounded questions with valid citations and abstaining on 10/10 unanswerable ones. LangGraph runs a 3-model summary ensemble and citation-checked Q&A; Redis gives **13.8x faster cache hits** and 4 workers sustain **4,109 req/s**.",
       stack: ["React", "FastAPI", "PostgreSQL", "pgvector", "Redis", "LangGraph", "Groq API", "Python"],
       github: "https://github.com/jayminsheladia/TechHire",
     },
@@ -260,7 +260,7 @@ const PORTFOLIO = {
       date: "July 2025 – August 2025",
       tags: ["Featured", "AI/ML", "Computer Vision"],
       description:
-        "Real-time hand sign and gesture recognition from a webcam feed. MediaPipe Hands extracts 21 landmarks per hand, and two small TensorFlow Lite networks classify them: a static hand-sign classifier (Hello, Stop, Pointer, OK) at **97.24% test accuracy** and a fingertip-motion gesture classifier (Stop, Clockwise, Counter Clockwise, Move) at **96.37%**. Working on normalized landmark coordinates instead of raw pixels keeps each model to about 1.1k parameters (6 KB), so classification adds **under 0.01 ms per frame** on CPU and tracks up to two hands at once.",
+        "Real-time hand sign and gesture recognition from a webcam. MediaPipe Hands extracts 21 landmarks per hand, and two small TensorFlow Lite networks classify them: static signs at **97.24% test accuracy** and fingertip-motion gestures at **96.37%**. Working on normalized landmarks instead of raw pixels keeps each model to about 1.1k parameters, so classification adds **under 0.01 ms per frame** on CPU and tracks two hands at once.",
       stack: ["Python", "MediaPipe", "TensorFlow Lite", "Keras", "OpenCV"],
       github: "https://github.com/jayminsheladia/Real-Time-Sign-Language-Detection",
     },
