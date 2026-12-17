@@ -11,7 +11,7 @@ const PORTFOLIO = {
     email: "sheladia@usc.edu",
     secondaryEmail: "jayminsheladia17@gmail.com",
     phone: "+1 (213) 331-9625",
-    photo: "assets/profile.jpeg",
+    photo: "assets/profile.jpeg?v=20261217",
     resume: "assets/Jaymin_Sheladia_Resume.pdf",
     links: {
       github: "https://github.com/jayminsheladia",
